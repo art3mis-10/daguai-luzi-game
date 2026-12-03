@@ -11451,7 +11451,9 @@
           ]
         }
       ],
-      "finishOrder": []
+      "finishOrder": [],
+      "ended": "2026-12-03T06:13:14.219Z",
+      "endReason": "host-disconnected"
     }
   ]
 }
