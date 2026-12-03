@@ -12040,8 +12040,13 @@
               "P2",
               "play",
               "BJ"
+            ],
+            [
+              "P5",
+              "pass"
             ]
-          ]
+          ],
+          "winner": "P2"
         }
       ],
       "finishOrder": [
