@@ -11395,6 +11395,51 @@
       "finishOrder": [],
       "ended": "2026-11-28T12:10:06.450Z",
       "endReason": "host-custom-redeal"
+    },
+    {
+      "gameId": "2Y602I-f9adef51-ad35-475b-8e3c-5137f385106d",
+      "time": "2026-12-03T06:07:50.077Z",
+      "deal": "random",
+      "trump": "2",
+      "cardCodeFormat": "safe-v2",
+      "starter": "P3",
+      "starterReason": "spade-tiebreak",
+      "players": {
+        "P1": {
+          "name": "jc",
+          "team": "A"
+        },
+        "P2": {
+          "name": "joyce",
+          "team": "B"
+        },
+        "P3": {
+          "name": "飞飞",
+          "team": "A"
+        },
+        "P4": {
+          "name": "Jenny",
+          "team": "B"
+        },
+        "P5": {
+          "name": "然",
+          "team": "A"
+        },
+        "P6": {
+          "name": "Julia",
+          "team": "B"
+        }
+      },
+      "hands": {
+        "P1": "C3,C3,S4,C4,S6,S6,S7,H7,H7,D8,D8,H9,S10,H10,D10,DJ,CQ,DQ,SK,HK,SA,HA,DA,DA,SJ,SJ,BJ",
+        "P2": "H3,H3,C3,D3,C4,S5,H5,C5,D5,D6,S7,H7,D7,S8,H8,C8,D8,S9,D9,C10,JS,HJ,CJ,SQ,CQ,SJ,BJ",
+        "P3": "S3,S3,D3,H4,H5,D6,S7,C8,C9,D9,H10,C10,JS,DJ,DJ,HQ,DQ,SK,HK,CK,CK,DK,DK,SA,HA,S2,D2",
+        "P4": "H3,S4,H4,D4,S5,D5,S6,C6,C6,S8,H8,S9,C9,D9,S10,S10,H10,JS,SQ,HQ,SK,HK,CK,CA,CA,S2,C2",
+        "P5": "S3,D3,H4,D4,S5,H5,C5,D5,D6,C7,C7,C7,D7,S8,H8,C8,S9,H9,C9,CQ,SA,DA,H2,H2,C2,D2,D2",
+        "P6": "S4,C4,D4,C5,H6,H6,H6,C6,D7,H9,C10,D10,D10,HJ,HJ,CJ,CJ,SQ,HQ,DQ,DK,HA,CA,S2,H2,C2,BJ"
+      },
+      "rounds": [],
+      "finishOrder": []
     }
   ]
 }
