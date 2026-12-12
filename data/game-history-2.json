@@ -14426,7 +14426,9 @@
         "P1",
         "P4",
         "P6"
-      ]
+      ],
+      "ended": "2026-12-12T12:56:25.039Z",
+      "endReason": "host-disconnected"
     }
   ]
 }
