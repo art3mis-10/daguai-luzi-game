@@ -14860,9 +14860,25 @@
             ]
           ],
           "winner": "P6"
+        },
+        {
+          "r": 6,
+          "actions": [
+            [
+              "P6",
+              "play",
+              "SQ,HQ,DQ,H2,D2"
+            ],
+            [
+              "P6",
+              "out"
+            ]
+          ]
         }
       ],
-      "finishOrder": []
+      "finishOrder": [
+        "P6"
+      ]
     }
   ]
 }
