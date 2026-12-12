@@ -13043,9 +13043,25 @@
             ]
           ],
           "winner": "P3"
+        },
+        {
+          "r": 18,
+          "actions": [
+            [
+              "P3",
+              "play",
+              "JS,CJ,DJ"
+            ],
+            [
+              "P3",
+              "out"
+            ]
+          ]
         }
       ],
-      "finishOrder": []
+      "finishOrder": [
+        "P3"
+      ]
     }
   ]
 }
