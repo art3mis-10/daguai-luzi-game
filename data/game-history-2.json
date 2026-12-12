@@ -15233,6 +15233,16 @@
             ]
           ],
           "winner": "P2"
+        },
+        {
+          "r": 16,
+          "actions": [
+            [
+              "P2",
+              "play",
+              "HJ,DJ"
+            ]
+          ]
         }
       ],
       "finishOrder": [
