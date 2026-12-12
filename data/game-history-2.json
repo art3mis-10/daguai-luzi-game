@@ -15337,6 +15337,51 @@
       "ended": "2026-12-12T13:22:49.944Z",
       "endReason": "team-finished",
       "winnerTeam": "A"
+    },
+    {
+      "gameId": "D67IOS-743c8988-0171-4e16-b561-6b57d91c4355",
+      "time": "2026-12-12T13:24:04.120Z",
+      "deal": "random",
+      "trump": "2",
+      "cardCodeFormat": "safe-v2",
+      "starter": "P6",
+      "starterReason": "previous-head",
+      "players": {
+        "P1": {
+          "name": "renie",
+          "team": "A"
+        },
+        "P2": {
+          "name": "小东邪",
+          "team": "B"
+        },
+        "P3": {
+          "name": "Jenny",
+          "team": "A"
+        },
+        "P4": {
+          "name": "Jack",
+          "team": "B"
+        },
+        "P5": {
+          "name": "77",
+          "team": "A"
+        },
+        "P6": {
+          "name": "Nick",
+          "team": "B"
+        }
+      },
+      "hands": {
+        "P1": "S3,H5,C5,D5,H6,C6,D6,H7,S8,H8,C8,H9,C10,C10,D10,JS,HQ,SK,HK,SA,SA,HA,HA,CA,S2,C2,BJ",
+        "P2": "H3,C3,C3,D3,D3,H4,C4,S5,H6,S7,S7,S7,D8,H10,JS,HJ,HJ,CJ,SQ,CQ,SA,DA,H2,D2,D2,SJ,BJ",
+        "P3": "S3,D3,H4,C5,H6,C6,D7,H8,D8,S9,H9,D9,H10,JS,HJ,DJ,HQ,CQ,DQ,HK,CK,DK,DK,CA,H2,C2,BJ",
+        "P4": "S3,H3,C4,D4,S5,H5,C5,D5,S6,S6,C6,D7,C8,H9,D9,H10,DJ,DJ,SQ,DQ,SK,HK,HA,S2,C2,D2,SJ",
+        "P5": "H3,S4,C4,D4,D5,S6,D6,H7,H7,C7,H8,D8,S9,S9,C9,C9,S10,C10,D10,CJ,DQ,SK,DK,CA,DA,S2,SJ",
+        "P6": "C3,S4,S4,H4,D4,S5,H5,D6,C7,C7,D7,S8,S8,C8,C9,D9,S10,S10,D10,CJ,SQ,HQ,CQ,CK,CK,DA,H2"
+      },
+      "rounds": [],
+      "finishOrder": []
     }
   ]
 }
