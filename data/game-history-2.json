@@ -12687,6 +12687,16 @@
             ]
           ],
           "winner": "P6"
+        },
+        {
+          "r": 10,
+          "actions": [
+            [
+              "P6",
+              "play",
+              "C6,SK,SK,DK,SJ"
+            ]
+          ]
         }
       ],
       "finishOrder": []
