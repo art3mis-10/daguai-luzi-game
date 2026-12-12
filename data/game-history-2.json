@@ -16242,6 +16242,16 @@
             ]
           ],
           "winner": "P5"
+        },
+        {
+          "r": 15,
+          "actions": [
+            [
+              "P6",
+              "play",
+              "S8,S8,C8"
+            ]
+          ]
         }
       ],
       "finishOrder": [
