@@ -15734,6 +15734,16 @@
             ]
           ],
           "winner": "P2"
+        },
+        {
+          "r": 6,
+          "actions": [
+            [
+              "P2",
+              "play",
+              "SQ,CQ"
+            ]
+          ]
         }
       ],
       "finishOrder": []
