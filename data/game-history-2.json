@@ -13160,6 +13160,16 @@
             ]
           ],
           "winner": "P5"
+        },
+        {
+          "r": 21,
+          "actions": [
+            [
+              "P5",
+              "play",
+              "H8,D9,C10,HJ,HQ"
+            ]
+          ]
         }
       ],
       "finishOrder": [
