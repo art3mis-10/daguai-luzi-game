@@ -15146,6 +15146,16 @@
             ]
           ],
           "winner": "P4"
+        },
+        {
+          "r": 13,
+          "actions": [
+            [
+              "P4",
+              "play",
+              "S7,S7,D7,HQ,CQ"
+            ]
+          ]
         }
       ],
       "finishOrder": [
