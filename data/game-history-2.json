@@ -15298,8 +15298,13 @@
               "P2",
               "play",
               "C2,D2"
+            ],
+            [
+              "P3",
+              "pass"
             ]
-          ]
+          ],
+          "winner": "P2"
         }
       ],
       "finishOrder": [
