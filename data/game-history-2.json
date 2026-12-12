@@ -13872,6 +13872,16 @@
             ]
           ],
           "winner": "P5"
+        },
+        {
+          "r": 9,
+          "actions": [
+            [
+              "P5",
+              "play",
+              "HK,DK"
+            ]
+          ]
         }
       ],
       "finishOrder": []
