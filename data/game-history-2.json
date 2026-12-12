@@ -12291,6 +12291,16 @@
             ]
           ],
           "winner": "P1"
+        },
+        {
+          "r": 4,
+          "actions": [
+            [
+              "P1",
+              "play",
+              "H8"
+            ]
+          ]
         }
       ],
       "finishOrder": []
