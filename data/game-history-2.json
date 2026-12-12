@@ -13256,7 +13256,8 @@
               "P1",
               "out"
             ]
-          ]
+          ],
+          "winner": "P1"
         }
       ],
       "finishOrder": [
@@ -13265,7 +13266,10 @@
         "P4",
         "P5",
         "P1"
-      ]
+      ],
+      "ended": "2026-12-12T12:26:45.043Z",
+      "endReason": "team-finished",
+      "winnerTeam": "A"
     }
   ]
 }
