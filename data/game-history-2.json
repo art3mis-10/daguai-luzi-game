@@ -15180,6 +15180,16 @@
             ]
           ],
           "winner": "P3"
+        },
+        {
+          "r": 14,
+          "actions": [
+            [
+              "P3",
+              "play",
+              "C8,S9,D10,HJ,DQ"
+            ]
+          ]
         }
       ],
       "finishOrder": [
