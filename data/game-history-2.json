@@ -15214,6 +15214,16 @@
             ]
           ],
           "winner": "P2"
+        },
+        {
+          "r": 15,
+          "actions": [
+            [
+              "P2",
+              "play",
+              "H9,C9,C9"
+            ]
+          ]
         }
       ],
       "finishOrder": [
