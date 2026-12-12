@@ -14699,6 +14699,16 @@
             ]
           ],
           "winner": "P1"
+        },
+        {
+          "r": 4,
+          "actions": [
+            [
+              "P1",
+              "play",
+              "S4,C4,D4,H5,C5"
+            ]
+          ]
         }
       ],
       "finishOrder": []
