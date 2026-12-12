@@ -14369,6 +14369,16 @@
             ]
           ],
           "winner": "P2"
+        },
+        {
+          "r": 21,
+          "actions": [
+            [
+              "P2",
+              "play",
+              "H8"
+            ]
+          ]
         }
       ],
       "finishOrder": [
