@@ -12219,6 +12219,16 @@
             ]
           ],
           "winner": "P4"
+        },
+        {
+          "r": 3,
+          "actions": [
+            [
+              "P4",
+              "play",
+              "S4,C4"
+            ]
+          ]
         }
       ],
       "finishOrder": []
