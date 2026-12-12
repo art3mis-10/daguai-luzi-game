@@ -14206,6 +14206,16 @@
             ]
           ],
           "winner": "P1"
+        },
+        {
+          "r": 16,
+          "actions": [
+            [
+              "P1",
+              "play",
+              "S2,C2"
+            ]
+          ]
         }
       ],
       "finishOrder": [
