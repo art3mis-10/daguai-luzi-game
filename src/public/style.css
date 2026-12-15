@@ -683,9 +683,17 @@ textarea:focus-visible {
 }
 
 .last-player {
-  color: rgba(255, 255, 255, 0.45);
+  margin-top: 4px;
 
-  font-size: 10px;
+  color: rgba(255, 255, 255, 0.85);
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  letter-spacing: 0.02em;
 }
 
 .played-cards {
