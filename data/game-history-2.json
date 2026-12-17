@@ -19429,8 +19429,13 @@
               "ask",
               "P5",
               "NR"
+            ],
+            [
+              "P2",
+              "pass"
             ]
-          ]
+          ],
+          "winner": "P5"
         }
       ],
       "finishOrder": [
