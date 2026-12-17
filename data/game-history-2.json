@@ -18347,8 +18347,13 @@
               "P4",
               "play",
               "JS,HJ,CJ,DJ,DJ"
+            ],
+            [
+              "P5",
+              "pass"
             ]
-          ]
+          ],
+          "winner": "P4"
         }
       ],
       "finishOrder": [
