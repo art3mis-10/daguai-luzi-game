@@ -18395,8 +18395,13 @@
               "P4",
               "play",
               "S10,C10"
+            ],
+            [
+              "P5",
+              "pass"
             ]
-          ]
+          ],
+          "winner": "P4"
         }
       ],
       "finishOrder": [
