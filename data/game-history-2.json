@@ -17860,6 +17860,16 @@
             ]
           ],
           "winner": "P6"
+        },
+        {
+          "r": 6,
+          "actions": [
+            [
+              "P6",
+              "play",
+              "S7,S7,D7,S8,D8"
+            ]
+          ]
         }
       ],
       "finishOrder": []
