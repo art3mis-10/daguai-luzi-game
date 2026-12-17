@@ -18410,8 +18410,13 @@
               "P4",
               "play",
               "CQ,CQ"
+            ],
+            [
+              "P5",
+              "pass"
             ]
-          ]
+          ],
+          "winner": "P4"
         }
       ],
       "finishOrder": [
