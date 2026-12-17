@@ -16683,6 +16683,16 @@
             ]
           ],
           "winner": "P2"
+        },
+        {
+          "r": 5,
+          "actions": [
+            [
+              "P2",
+              "play",
+              "S3,H3,S9,C9,D9"
+            ]
+          ]
         }
       ],
       "finishOrder": []
