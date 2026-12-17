@@ -19457,6 +19457,16 @@
             ]
           ],
           "winner": "P5"
+        },
+        {
+          "r": 22,
+          "actions": [
+            [
+              "P5",
+              "play",
+              "JS"
+            ]
+          ]
         }
       ],
       "finishOrder": [
