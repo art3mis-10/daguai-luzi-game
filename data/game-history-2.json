@@ -16785,6 +16785,11 @@
               "P6",
               "play",
               "S4,H4,SQ,HQ,CQ"
+            ],
+            [
+              "P1",
+              "play",
+              "C5,CK,DK,DK,DK"
             ]
           ]
         }
