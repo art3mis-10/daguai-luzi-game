@@ -17437,8 +17437,13 @@
               "P2",
               "play",
               "BJ"
+            ],
+            [
+              "P3",
+              "pass"
             ]
-          ]
+          ],
+          "winner": "P2"
         }
       ],
       "finishOrder": [
