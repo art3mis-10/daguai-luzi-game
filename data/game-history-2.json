@@ -19470,8 +19470,13 @@
               "P2",
               "play",
               "CA"
+            ],
+            [
+              "P5",
+              "pass"
             ]
-          ]
+          ],
+          "winner": "P2"
         }
       ],
       "finishOrder": [
