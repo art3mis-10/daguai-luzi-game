@@ -18150,8 +18150,13 @@
               "ask",
               "P2",
               "NR"
+            ],
+            [
+              "P5",
+              "pass"
             ]
-          ]
+          ],
+          "winner": "P2"
         }
       ],
       "finishOrder": [
