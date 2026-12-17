@@ -16425,6 +16425,51 @@
       "ended": "2026-12-12T13:48:16.240Z",
       "endReason": "team-finished",
       "winnerTeam": "A"
+    },
+    {
+      "gameId": "6YGW6V-8abe419f-8b08-499f-95c8-02a42607e8f4",
+      "time": "2026-12-17T12:00:31.717Z",
+      "deal": "random",
+      "trump": "2",
+      "cardCodeFormat": "safe-v2",
+      "starter": "P2",
+      "starterReason": "spade-tiebreak",
+      "players": {
+        "P1": {
+          "name": "renie",
+          "team": "A"
+        },
+        "P2": {
+          "name": "小东邪",
+          "team": "B"
+        },
+        "P3": {
+          "name": "j",
+          "team": "A"
+        },
+        "P4": {
+          "name": "Jack",
+          "team": "B"
+        },
+        "P5": {
+          "name": "琦琦",
+          "team": "A"
+        },
+        "P6": {
+          "name": "Nick",
+          "team": "B"
+        }
+      },
+      "hands": {
+        "P1": "D3,H4,C5,S6,S6,H7,H7,C7,D7,S8,H8,C8,D8,S9,H9,H9,C9,H10,D10,JS,CK,DK,DK,DK,SA,CA,C2",
+        "P2": "S3,H3,S4,S5,H5,C5,D5,D5,H6,C8,S9,C9,D9,S10,H10,C10,CJ,DJ,SQ,HQ,CQ,SK,HK,DA,DA,SJ,BJ",
+        "P3": "D3,H4,D4,S5,S6,C6,H7,C7,S8,H8,H8,H9,C9,C10,C10,CJ,DJ,CQ,SK,SK,HK,CK,HA,HA,S2,H2,SJ",
+        "P4": "S3,C3,D3,C4,D4,D4,S5,H5,H6,C6,S7,D7,S9,D9,H10,D10,JS,HJ,CJ,HQ,DQ,HK,DA,H2,D2,D2,BJ",
+        "P5": "S3,H3,C3,C3,S4,C4,C4,H5,C5,D5,H6,D6,D9,JS,HJ,DJ,SQ,DQ,DQ,CK,SA,SA,HA,CA,S2,S2,BJ",
+        "P6": "H3,S4,H4,C6,D6,D6,S7,S7,C7,D7,S8,C8,D8,D8,S10,S10,D10,HJ,SQ,HQ,CQ,CA,H2,C2,C2,D2,SJ"
+      },
+      "rounds": [],
+      "finishOrder": []
     }
   ]
 }
