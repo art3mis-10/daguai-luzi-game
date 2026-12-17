@@ -19352,6 +19352,16 @@
             ]
           ],
           "winner": "P1"
+        },
+        {
+          "r": 18,
+          "actions": [
+            [
+              "P1",
+              "play",
+              "CJ"
+            ]
+          ]
         }
       ],
       "finishOrder": [
