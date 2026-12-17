@@ -19207,6 +19207,16 @@
             ]
           ],
           "winner": "P4"
+        },
+        {
+          "r": 14,
+          "actions": [
+            [
+              "P4",
+              "play",
+              "H8,C8,C8"
+            ]
+          ]
         }
       ],
       "finishOrder": [
