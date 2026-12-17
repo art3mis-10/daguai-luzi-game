@@ -16838,6 +16838,16 @@
             ]
           ],
           "winner": "P6"
+        },
+        {
+          "r": 7,
+          "actions": [
+            [
+              "P1",
+              "play",
+              "JS"
+            ]
+          ]
         }
       ],
       "finishOrder": [
