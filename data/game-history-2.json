@@ -16806,11 +16806,22 @@
             [
               "P5",
               "pass"
+            ],
+            [
+              "P6",
+              "play",
+              "S8,C8,D8,D8,SJ"
+            ],
+            [
+              "P6",
+              "out"
             ]
           ]
         }
       ],
-      "finishOrder": []
+      "finishOrder": [
+        "P6"
+      ]
     }
   ]
 }
