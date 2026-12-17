@@ -19377,6 +19377,16 @@
             ]
           ],
           "winner": "P1"
+        },
+        {
+          "r": 19,
+          "actions": [
+            [
+              "P1",
+              "play",
+              "SQ"
+            ]
+          ]
         }
       ],
       "finishOrder": [
