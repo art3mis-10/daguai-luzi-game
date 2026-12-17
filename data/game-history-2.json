@@ -18502,7 +18502,18 @@
         "P5": "C3,S4,D4,S5,S5,S5,D5,H6,C6,S7,H7,D8,D8,H9,D9,D10,JS,CJ,HQ,CQ,DQ,HK,CK,DA,S2,H2,H2",
         "P6": "H3,H3,D3,H4,D4,S6,S6,D6,H7,C7,C7,C7,D8,C9,S10,DJ,SQ,DQ,HK,HK,CK,DK,DA,C2,SJ,SJ,BJ"
       },
-      "rounds": [],
+      "rounds": [
+        {
+          "r": 1,
+          "actions": [
+            [
+              "P1",
+              "play",
+              "D9"
+            ]
+          ]
+        }
+      ],
       "finishOrder": []
     }
   ]
