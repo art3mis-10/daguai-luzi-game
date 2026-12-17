@@ -18380,8 +18380,13 @@
               "P4",
               "play",
               "H9,H9"
+            ],
+            [
+              "P5",
+              "pass"
             ]
-          ]
+          ],
+          "winner": "P4"
         }
       ],
       "finishOrder": [
