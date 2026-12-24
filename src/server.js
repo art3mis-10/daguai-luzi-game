@@ -3160,6 +3160,89 @@ function makeReportedCount(
   };
 }
 
+/* Christmas reactions are transient. Nothing here goes in state, the game
+   revision, the turn timer, or the research history. Indices are zero-based. */
+const EMOTE_COOLDOWN = 3000;
+const EMOTE_TYPES = new Set(['highfive', 'hammer', 'tomato']);
+
+function createEmoteState() {
+  return {
+    readyAt: Array(6).fill(0),
+    lanes: Array.from({ length: 6 }, () => ({ pending: [], timer: null })),
+  };
+}
+
+function maySendEmote(room, from) {
+  const { gameId, winnerTeam } = room.state;
+  // A pause or the two-second play display must never unlock the table.
+  return !gameId || !!winnerTeam || room.players[from].hasFinished === true;
+}
+
+function clearEmotes(room, leaving = null) {
+  room.emotes.lanes.forEach((lane, target) => {
+    if (leaving === null || target === leaving) {
+      clearTimeout(lane.timer);
+      lane.timer = null;
+      lane.pending.length = 0;
+    } else {
+      lane.pending = lane.pending.filter(item => item.from !== leaving);
+    }
+  });
+  // The seat's 3-second cooldown survives a redeal or a quick reconnect.
+}
+
+function playNextEmote(room, to) {
+  const lane = room.emotes.lanes[to];
+  if (lane.timer !== null || rooms.get(room.code) !== room) return;
+
+  while (lane.pending.length) {
+    const { from, kind, gameId, senderId, receiverId } = lane.pending.shift();
+    if (room.state.gameId !== gameId ||
+        room.players[from].socketId !== senderId ||
+        room.players[to].socketId !== receiverId ||
+        !maySendEmote(room, from)) continue;
+
+    // Five possible senders, each at most once per 3 s. Shorten only a
+    // crowded queue so even sustained play cannot build a long backlog.
+    const durationMs = lane.pending.length >= 3 ? 550 : 1000;
+    io.to(room.code).emit('tableEmote', {
+      code: room.code, gameId, from, to, kind, durationMs,
+    });
+    lane.timer = setTimeout(() => {
+      lane.timer = null;
+      playNextEmote(room, to);
+    }, durationMs);
+    return;
+  }
+}
+
+function requestEmote(room, from, socketId, payload) {
+  const { to, kind, gameId } = payload ?? {};
+  if (!room || !Number.isInteger(from) || room.players[from]?.socketId !== socketId) {
+    return { success: false, message: 'Join a seat first.' };
+  }
+  if (gameId !== room.state.gameId || !maySendEmote(room, from)) {
+    return { success: false, message: 'Finish your hand to send emotes.' };
+  }
+  if (!EMOTE_TYPES.has(kind) || !Number.isInteger(to) || from === to ||
+      !room.players[to]?.socketId || room.players[to].socketId === socketId) {
+    return { success: false, message: 'Choose another connected player.' };
+  }
+
+  const now = Date.now();
+  const { readyAt, lanes } = room.emotes;
+  if (readyAt[from] > now) {
+    return { success: false, retryAfterMs: readyAt[from] - now };
+  }
+
+  readyAt[from] = now + EMOTE_COOLDOWN;
+  lanes[to].pending.push({
+    from, to, kind, gameId, senderId: socketId, receiverId: room.players[to].socketId,
+  });
+  playNextEmote(room, to);
+  return { success: true, retryAfterMs: EMOTE_COOLDOWN };
+}
+
 function createRoom(
   roomCode,
   hostName,
@@ -3168,6 +3251,8 @@ function createRoom(
   return {
     code:
       roomCode,
+
+    emotes: createEmoteState(),
 
     advanceTimer:
       null,
@@ -4333,6 +4418,8 @@ async function startGame({
     );
   }
 
+  clearEmotes(room);
+
   room.state.hands =
     hands.map(
       (hand) =>
@@ -4557,6 +4644,8 @@ function destroyRoom(
   room,
   reason
 ) {
+  clearEmotes(room);
+
   abortCurrentGame(
     room,
     reason
@@ -4811,6 +4900,12 @@ io.on(
 
     let playerSeatIndex =
       null;
+
+    socket.on('sendEmote', (payload, reply) => {
+      // Never accept a source seat or a room code from the browser.
+      const result = requestEmote(rooms.get(currentRoomCode), playerSeatIndex, socket.id, payload);
+      if (typeof reply === 'function') reply(result);
+    });
 
     /* =====================================================
        CREATE ROOM
@@ -6109,6 +6204,8 @@ io.on(
 
           return;
         }
+
+        clearEmotes(room, playerSeatIndex);
 
         room.players[
           playerSeatIndex

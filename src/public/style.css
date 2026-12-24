@@ -1551,3 +1551,224 @@ select.text-input option {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   CHRISTMAS â€¢ the seat number stays visible under the brim
+   ========================================================= */
+.winter-art {
+  position: absolute;
+  pointer-events: none;
+}
+
+.player-avatar { position: relative; }
+.santa-hat {
+  position: absolute;
+  width: 39px;
+  height: 30px;
+  top: -21px;
+  left: -6px;
+  transform: rotate(-13deg);
+  transform-origin: 45% 81%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1.5px #2b11194d);
+}
+.top-right .santa-hat, .bottom-left .santa-hat, .self-profile .santa-hat {
+  left: -3px;
+  transform: scaleX(-1) rotate(-11deg);
+}
+.player-seat.top { top: 18px; }
+.player-seat.top .hidden-hand { top: 55px; }
+.player-seat {
+  appearance: none;
+  color: inherit;
+  text-align: left;
+  max-width: 25%;
+  transition: border-color .14s ease, background-color .14s ease, box-shadow .14s ease;
+  touch-action: manipulation;
+}
+.player-seat .player-details { min-width: 0; }
+.player-seat .hidden-hand { pointer-events: none; }
+.player-seat:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.player-seat:enabled { cursor: pointer; }
+.player-seat:enabled:is(:hover,:focus-visible,[aria-expanded="true"]) {
+  background-color: #102e20;
+  border-color: #f5d187;
+  box-shadow: 0 0 0 2px #ffd07922, 0 6px 19px #0004;
+}
+.player-seat:enabled:is(:hover,:focus-visible,[aria-expanded="true"]) .santa-hat {
+  translate: 0 -2px;
+}
+
+/* Both the effect and its short attribution live INSIDE .table-surface.
+   They never capture taps, obstruct hand selection, or transform the page. */
+#table-emotes, .emote-flight, #emote-labels {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+#table-emotes {
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  contain: paint;
+}
+.emote-flight {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.emote-piece { filter: drop-shadow(0 3px 3px #14070052); }
+#emote-labels {
+  z-index: 7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap-reverse;
+  gap: 4px;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 54%;
+}
+#emote-labels > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 10px;
+  min-height: 25px;
+  border: 1px solid #ffde885c;
+  background: #0e221cee;
+  border-radius: 20px;
+  color: #fff5dc;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 9px #0003;
+}
+#emote-labels svg { width: 21px; height: 21px; }
+
+/* Seat popover */
+#emote-picker {
+  position: absolute;
+  z-index: 9;
+  width: min(228px, calc(100% - 12px));
+  padding: 6px 9px 9px;
+  border: 1px solid #dcb672;
+  border-radius: 17px;
+  background: linear-gradient(150deg, #163b2e, #0c1e19 84%);
+  box-shadow: 0 8px 25px #00140b70, inset 0 0 0 3px #ffedc108;
+  color: #fff6e1;
+}
+#emote-picker::before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -6px;
+  left: var(--tip);
+  transform: translateX(-50%) rotate(45deg);
+  border: 1px solid #dcb672;
+  border-width: 1px 0 0 1px;
+  background: #15392c;
+}
+#emote-picker.above::before {
+  top: auto;
+  bottom: -6px;
+  transform: translateX(-50%) rotate(225deg);
+  background: #0c1e19;
+}
+.emote-heading, .emote-choices { display: flex; align-items: center; gap: 5px; }
+.emote-heading { padding: 0 0 5px 4px; font-size: 12px; }
+.emote-heading strong {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.emote-wait { font-size: 11px; color: #f7d290; font-variant-numeric: tabular-nums; }
+.emote-close {
+  width: 27px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #c5d5c8;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.emote-choices button {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 5px 2px 7px;
+  border-radius: 11px;
+  border: 1px solid #fff3d215;
+  background: #fffade0c;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.emote-choices button:disabled { cursor: wait; }
+.emote-choices svg { width: 40px; height: 40px; }
+.emote-close:hover, .emote-choices button:enabled:is(:hover,:focus-visible) {
+  color: #fff6d4;
+  border-color: #ffdc8a77;
+  background: #ffdc8a21;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .emote-choices svg, .santa-hat { transition: translate .13s ease; }
+  .emote-choices button:enabled:hover svg { translate: 0 -2px; }
+}
+/* Long hands scroll in .hand-scroll without widening the felt. */
+.game-area { grid-template-columns: minmax(0, 1fr); }
+.bottom-panel, .self-profile, .self-details { min-width: 0; }
+.self-details strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 1140px) {
+  .top-bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .top-actions { min-width: 0; flex-wrap: wrap; }
+  .top-bar.is-host { grid-template-columns: 1fr auto; }
+  .top-bar.is-host .top-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .top-bar { grid-template-columns: 1fr auto; }
+  .top-actions { grid-column: 2; }
+  .player-seat { max-width: 35%; }
+  .player-seat.top { max-width: 55%; }
+}
+@media (max-width: 500px) {
+  .top-bar { padding: 8px; }
+  .top-actions { gap: 5px; }
+  .deal-button { padding: 9px 7px; min-width: 0; font-size: 12px; }
+  .record-toggle { min-height: 36px; gap: 4px; padding: 5px; }
+  .icon-button { width: 36px; height: 36px; }
+  .player-seat {
+    min-width: 0;
+    max-width: 39%;
+    gap: 5px;
+    padding: 5px;
+  }
+  .player-seat.top { max-width: 60%; }
+  .player-seat .player-details strong { max-width: 100%; }
+  .player-status { font-size: 9px; }
+  .player-seat.top-left, .player-seat.top-right { top: 19%; }
+  .player-seat.bottom-left, .player-seat.bottom-right { bottom: 24px; }
+  .center-zone { min-height: 150px; top: 52%; width: 86%; padding: 7px; }
+  .current-play-label { margin-top: 6px; }
+  .current-play { min-height: 69px; }
+  .empty-hand { min-width: 0; padding: 30px 5px; }
+  .player-hand:has(.empty-hand) { min-width: 0; padding: 0; }
+  #emote-labels { max-width: 95%; bottom: 2px; }
+  #emote-labels > span { padding: 1px 7px; min-height: 20px; font-size: 10px; }
+  #emote-labels svg { width: 17px; height: 17px; }
+}
