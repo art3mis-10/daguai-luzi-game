@@ -54,23 +54,66 @@ document.querySelector(
         <rect x="31" y="75" width="53" height="13" rx="6" fill="url(#winter-fur)" stroke="#873b2c" stroke-width="2"/>
         <path d="M44 90v6m8-6v6m9-6v6m9-6v6" stroke="#ff8b71" stroke-width="3"/>
       </symbol>
-      <linearGradient id="winter-wood" x2="0" y2="1">
-        <stop stop-color="#863420"/><stop offset=".16" stop-color="#df7540"/><stop offset=".36" stop-color="#bb4b27"/><stop offset=".73" stop-color="#80301c"/><stop offset="1" stop-color="#4d1b14"/>
+      <!-- A shiny vinyl toy hammer. The lettering has a separate unmirrored layer. -->
+      <linearGradient id="mallet-red" x1="0" x2=".08" y2="1">
+        <stop stop-color="#ffb8ab"/><stop offset=".13" stop-color="#ff6558"/>
+        <stop offset=".38" stop-color="#ff263a"/><stop offset=".71" stop-color="#e60b38"/>
+        <stop offset=".93" stop-color="#a6093a"/><stop offset="1" stop-color="#fe4253"/>
       </linearGradient>
-      <linearGradient id="winter-brass" x2="0" y2="1">
-        <stop stop-color="#ffd36a"/><stop offset=".2" stop-color="#fff3b2"/><stop offset=".64" stop-color="#d89133"/><stop offset=".92" stop-color="#a95e21"/><stop offset="1" stop-color="#f9bf52"/>
+      <linearGradient id="mallet-lemon" x1="0" y1="0" x2="1" y2=".09">
+        <stop stop-color="#d56d14"/><stop offset=".19" stop-color="#ffc526"/>
+        <stop offset=".34" stop-color="#fffaa0"/><stop offset=".58" stop-color="#ffd534"/>
+        <stop offset=".94" stop-color="#fb8117"/><stop offset="1" stop-color="#ffd747"/>
       </linearGradient>
+      <radialGradient id="mallet-end" cx=".33" cy=".26" r=".8">
+        <stop stop-color="#ffae88"/><stop offset=".4" stop-color="#ff4845"/>
+        <stop offset=".8" stop-color="#d30b2b"/><stop offset="1" stop-color="#86133b"/>
+      </radialGradient>
+      <linearGradient id="mallet-band" x1="0" x2="0" y2="1">
+        <stop stop-color="#fff99f"/><stop offset=".56" stop-color="#ffca1c"/><stop offset="1" stop-color="#ec7713"/>
+      </linearGradient>
+      <g id="mallet-rib">
+        <rect x="0" y="6" width="10" height="47" rx="5" fill="url(#mallet-red)" stroke="#981138" stroke-width="1.45"/>
+        <path d="M2.8 18V12Q2.8 8 6 9" fill="none" stroke="#fff6ef" stroke-width="2.1" stroke-linecap="round" opacity=".9"/>
+        <path d="M4 44V48" stroke="#ff5e62" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <symbol id="mallet-body" viewBox="0 0 100 100">
+        <g stroke="#571532" stroke-width="2" stroke-linejoin="round">
+          <rect x="35" y="36" width="19" height="60" rx="8" fill="url(#mallet-lemon)"/>
+          <rect x="33" y="85" width="23" height="13" rx="6.5" fill="url(#mallet-red)"/>
+          <path d="M33 63Q33 59 38 59H51Q56 59 56 64V83Q56 88 51 88H38Q33 88 33 83Z" fill="url(#mallet-red)"/>
+          <path d="M34 71L55 65M34 80L55 74M40 87L55 83" stroke="#8e093a" stroke-width="1.8"/>
+          <path d="M37 66L41 65M37 74L41 73M37 83L41 82" stroke="#ffa296" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M6 15Q6 6 18 6H73Q93 8 93 30T73 53H17Q6 52 6 44Z" fill="url(#mallet-red)" stroke-width="2.2"/>
+        </g>
+        <use href="#mallet-rib" x="1.6"/><use href="#mallet-rib" x="7"/>
+        <rect x="12.5" y="4" width="9" height="51" rx="4.5" fill="url(#mallet-band)" stroke="#8f202f" stroke-width="1.6"/>
+        <path d="M16 15V9M16 19v1" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="19" y="8" width="51" height="43" rx="8" fill="url(#mallet-red)"/>
+        <path d="M24 14Q29 10 36 11H56M60 11H62" fill="none" stroke="#fff4e3" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <path d="M27 46Q45 49 64 45" fill="none" stroke="#ff586b" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="66" y="4" width="9.5" height="51" rx="4.5" fill="url(#mallet-band)" stroke="#8f202f" stroke-width="1.6"/>
+        <path d="M69.5 15V9M69.5 19v1" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+        <use href="#mallet-rib" x="72"/><use href="#mallet-rib" x="77"/>
+        <ellipse cx="88" cy="29.5" rx="11" ry="23.3" fill="url(#mallet-end)" stroke="#82102d" stroke-width="1.7"/>
+        <ellipse cx="88.3" cy="29.5" rx="8.8" ry="19" fill="none" stroke="#ff7f75" stroke-width=".85"/>
+        <path d="M82 25Q83 14 88 12" stroke="#fff3c1" stroke-width="2.5" stroke-linecap="round" opacity=".87" fill="none"/>
+        <path d="M89 19L90.5 26 95 23 92 31 94 36 90 35 87 41 87 34 82 36 85 29 83 23 87.5 26Z" fill="#ffe455"/>
+      </symbol>
+      <g id="mallet-print">
+        <path d="M-29 -10L-22 -9 -23 -15 -10 -12 -5 -16 4 -12 15 -15 14 -11 27 -13 24 -6 29 -4 25 2 28 11 15 10 13 15 1 12 -8 16 -14 12 -27 14 -24 7 -30 4 -26 -2Z"
+          fill="#351634" stroke="#83112d" stroke-linejoin="round" stroke-width=".7"/>
+        <text font-family="Arial Black, Arial, sans-serif" font-weight="1000" font-style="italic"
+          x="0" y="5.5" font-size="16.5" fill="#fff39d" stroke="#ffe749" stroke-width=".6"
+          text-anchor="middle" textLength="50" lengthAdjust="spacingAndGlyphs">1000<tspan font-size="12" fill="#fff" stroke="#fff">ton</tspan></text>
+      </g>
       <symbol id="winter-hammer" viewBox="0 0 100 100">
-        <path d="M38 42H55L54 88Q59 98 48 98H42Q34 98 38 88Z" fill="#bf6027" stroke="#482018" stroke-width="3"/>
-        <path d="M43 50V90" stroke="#ffbe60" stroke-width="4"/>
-        <path d="M37 73 55 68V88L37 92Z" fill="#872820"/>
-        <path d="M37 77 55 72M37 84 55 79M37 91 55 86" stroke="#d45939" stroke-width="3"/>
-        <path d="M15 10Q3 11 3 33T15 56H81V10Z" fill="url(#winter-wood)" stroke="#471e15" stroke-width="3"/>
-        <path d="M22 11Q11 29 22 55H32Q22 31 32 11ZM59 11Q48 29 59 55H69Q58 32 69 11Z" fill="url(#winter-brass)" stroke="#743016" stroke-width="1.4"/>
-        <ellipse cx="81" cy="33" rx="17" ry="24" fill="url(#winter-brass)" stroke="#542015" stroke-width="2.6"/>
-        <ellipse cx="81" cy="33" rx="12" ry="19" fill="#ad4b26" stroke="#7c291f" stroke-width="2"/>
-        <path d="M81 18Q68 30 80 47M85 23Q75 31 84 41" stroke="#e78842" stroke-width="2.4" fill="none"/>
-        <path d="M38 23 48 23" stroke="#ffbd7b" stroke-width="3" stroke-linecap="round"/>
+        <use href="#mallet-body" width="100" height="100"/>
+        <use href="#mallet-print" transform="translate(44 29) rotate(-6) scale(.87 1)"/>
+      </symbol>
+      <symbol id="winter-hammer-left" viewBox="0 0 100 100">
+        <use href="#mallet-body" width="100" height="100" transform="translate(100 0) scale(-1 1)"/>
+        <use href="#mallet-print" transform="translate(56 29) rotate(-6) scale(.87 1)"/>
       </symbol>
       <radialGradient id="winter-fruit" cx=".34" cy=".3" r=".72">
         <stop stop-color="#ff8760"/><stop offset=".43" stop-color="#fd3f2c"/><stop offset=".83" stop-color="#d81d28"/><stop offset="1" stop-color="#98122a"/>
@@ -229,6 +272,14 @@ document.querySelector(
             Online Card Room
           </p>
         </div>
+        <button class="music-button" id="music-toggle" type="button"
+          title="Play music · daguai_christmas.mp3" aria-label="Background music" aria-pressed="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M9 5.5 20 3v12.6a3.8 3.1 -20 1 1-2-2.7V8.1L11 9.7V18a3.8 3.1 -20 1 1-2-2.7Z"/>
+            <path class="music-slash" d="M3 3 21 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <audio id="table-music" preload="none" src="/daguai_christmas.mp3"></audio>
       </div>
 
       <div class="game-info">
@@ -1247,17 +1298,37 @@ function drawFlight(svg, { kind, from, to }) {
         (incoming ? Math.min(w, h) / 185 : unit * .51) * (.4 + .6 * ease(hit * 4)),
         dir * 8, 1, fade * clamp(hit * 16));
     } else {
-      const swing = clamp((fly - .63) / .37);
+      // Show off the print, cock the mallet, then squash the inflatable
+      // head at contact. Use a left-hand sprite to keep "1000ton" legible.
       const side = incoming ? dir : (x < w / 2 ? -1 : 1);
-      const contact = incoming ? 59 : clamp(18 + (y / h - .12) * 86, 17, 85);
-      const angle = -25 - 45 * Math.sin(fly * Math.PI) + (25 + contact) * swing ** 2 - 35 * ease(hit);
-      const size = incoming ? lerp(.41, Math.min(w, h) / 155, fly ** 2) : unit * (.44 + .5 * p);
-      // The mallet's striking face is (81,33) in its 100-unit drawing.
-      const [ox, oy] = polar(angle - 28.75, 35.35 * size);
-      const reach = ease((fly - .08) / .92);
-      move(first, a.x + dx * reach - side * ox * reach,
-        a.y + dy * reach - oy * reach - jump - 15 * unit * ease(hit),
-        size, side * angle, side, appear * (1 - clamp(hit * 1.65)));
+      const href = side === 1 ? '#winter-hammer' : '#winter-hammer-left';
+      if (first.getAttribute('href') !== href) first.setAttribute('href', href);
+      const swing = clamp((fly - .68) / .32);
+      const contact = incoming ? 47 : clamp(12 + (y / h - .12) * 77, 12, 75);
+      const windup = 17 * Math.sin(fly * Math.PI) + 14 * Math.sin(swing * Math.PI);
+      const recoil = Math.sin(hit * 9) * Math.exp(-hit * 3);
+      const angle = -windup + contact * swing ** 2 - 33 * recoil - 12 * hit;
+      const size = incoming ? lerp(.5, Math.min(w / 190, h / 129), ease(fly * .94) * fly) :
+        unit * (.55 + .64 * p + .15 * Math.sin(fly * Math.PI));
+      const squash = Math.sin(hit * 15) * Math.exp(-hit * 6);
+      const sx = size * (1 - .24 * squash), sy = size * (1 + .19 * squash);
+      const rad = angle * Math.PI / 180;
+      const ox = Math.cos(rad) * 38 * sx + Math.sin(rad) * 20.5 * sy;
+      const oy = Math.sin(rad) * 38 * sx - Math.cos(rad) * 20.5 * sy;
+      const reach = ease(fly);
+      const back = (incoming ? 29 : 13) * recoil;
+      // Keep the printed head inside the felt, including on portrait phones.
+      const cos = Math.cos(rad), sin = Math.sin(rad);
+      const headHalfW = Math.abs(cos) * sx * 49 + Math.abs(sin) * sy * 26;
+      const headHalfH = Math.abs(sin) * sx * 49 + Math.abs(cos) * sy * 26;
+      const headX = side * 20 * sy * sin, headY = -20 * sy * cos;
+      const cx = clamp(a.x + dx * reach - side * (ox * reach + back),
+        headHalfW - headX + 1, w - headHalfW - headX - 1);
+      const cy = clamp(a.y + dy * reach - oy * reach - jump - back,
+        headHalfH - headY + 1, h - headHalfH - headY - 1);
+      first.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') rotate(' + (side * angle) +
+        ') scale(' + sx + ' ' + sy + ')');
+      first.setAttribute('opacity', appear * (1 - clamp((hit - .25) / .55)));
       if (splash) move(splash, x, y, Math.hypot(w * .5, h * .64) / 77 * (.28 + .72 * ease(hit * 7)),
         0, 1, fade * clamp(hit * 30));
     }
@@ -1340,6 +1411,77 @@ function refreshEmotes() {
 /* =========================================================
    HELPERS
    ========================================================= */
+
+/* Each browser plays one copy, independent of deals and emote broadcasts.
+   Keep the original fade-out and wait two full seconds AFTER the ended event. */
+const tableMusic = document.querySelector('#table-music');
+const musicToggle = document.querySelector('#music-toggle');
+const REPLAY_GAP_MS = 2000;
+let musicEnabled = true;
+let musicStarted = false;
+let replayTimer = null;
+let playAttempt = 0;
+tableMusic.volume = .32;
+tableMusic.loop = false;
+
+function showMusicState(on) {
+  musicToggle.setAttribute('aria-pressed', String(on));
+  musicToggle.title = (on ? 'Pause music' : 'Play music') + ' · daguai_christmas.mp3';
+}
+
+function pauseMusic() {
+  playAttempt++;
+  clearTimeout(replayTimer);
+  replayTimer = null;
+  tableMusic.pause();
+  showMusicState(false);
+}
+
+async function playMusic() {
+  if (!musicEnabled || !musicStarted || replayTimer !== null) return;
+  const attempt = ++playAttempt;
+  showMusicState(true);
+  try {
+    await tableMusic.play();
+  } catch (error) {
+    if (attempt !== playAttempt) return;
+    showMusicState(false);
+    // On browsers that require another gesture, the note button retries playback.
+    if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+      showToast('Music unavailable. Check daguai_christmas.mp3.');
+    }
+  }
+}
+
+function enterMusic() {
+  if (musicStarted) return;
+  musicStarted = true;
+  playMusic();
+}
+
+function leaveMusic() {
+  musicStarted = false;
+  pauseMusic();
+  if (tableMusic.readyState > 0) tableMusic.currentTime = 0;
+}
+
+tableMusic.addEventListener('ended', () => {
+  if (!musicStarted || !musicEnabled || replayTimer !== null) return;
+  replayTimer = window.setTimeout(() => {
+    replayTimer = null;
+    if (!musicStarted || !musicEnabled) return;
+    tableMusic.currentTime = 0;
+    playMusic();
+  }, REPLAY_GAP_MS);
+});
+
+musicToggle.addEventListener('click', () => {
+  musicEnabled = musicToggle.getAttribute('aria-pressed') !== 'true';
+  if (!musicEnabled) return pauseMusic();
+  musicStarted = true;
+  if (tableMusic.ended) tableMusic.currentTime = 0;
+  playMusic();
+});
 
 function escapeHtml(
   value
@@ -2566,6 +2708,7 @@ socket.on(
 socket.on(
   'disconnect',
   () => {
+    leaveMusic();
     resetEmotes();
     renderPlayerSeats();
     connectionStatus
@@ -2646,6 +2789,7 @@ socket.on(
       reason,
     } = {}
   ) => {
+    leaveMusic();
     resetEmotes();
     roomState =
       null;
@@ -2736,6 +2880,9 @@ createRoomBtn
           .trim() ||
         'Player 1';
 
+      // Start within the click gesture so mobile browsers permit audio.
+      enterMusic();
+
       socket.emit(
         'createRoom',
 
@@ -2748,6 +2895,7 @@ createRoomBtn
             !response
               ?.success
           ) {
+            leaveMusic();
             showToast(
               response
                 ?.message ||
@@ -2812,6 +2960,9 @@ joinRoomBtn
         return;
       }
 
+      // Start within the click gesture so mobile browsers permit audio.
+      enterMusic();
+
       socket.emit(
         'joinRoom',
 
@@ -2826,6 +2977,7 @@ joinRoomBtn
             !response
               ?.success
           ) {
+            leaveMusic();
             showToast(
               response
                 ?.message ||

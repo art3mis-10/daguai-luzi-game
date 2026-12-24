@@ -1772,3 +1772,33 @@ select.text-input option {
   #emote-labels > span { padding: 1px 7px; min-height: 20px; font-size: 10px; }
   #emote-labels svg { width: 17px; height: 17px; }
 }
+
+/* The music control stays next to the room title, away from the hand. */
+.music-button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #f3d79935;
+  color: #afc2b5;
+  background: #ffffff08;
+  flex: none;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+}
+.music-button[aria-pressed="true"] {
+  background: #ffcf6612;
+  border-color: #ffc7616b;
+  color: #ffdb87;
+}
+.music-button[aria-pressed="true"] .music-slash { display: none; }
+.music-button:hover { background: #ffffff18; }
+#table-music { display: none; }
+@media (max-width: 500px) {
+  .brand { gap: 7px; }
+  .brand h1 { font-size: 17px; }
+  .brand p { font-size: 9px; }
+  .music-button { width: 32px; height: 32px; }
+}
