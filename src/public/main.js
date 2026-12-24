@@ -1363,11 +1363,16 @@ function playEmote(item, waiting = []) {
   fxLabels.append(label);
   const svg = makeSvg(fxLayer, 'svg', { class: 'emote-flight', 'data-from': from, 'data-to': to, 'data-kind': kind });
   const draw = reducedMotion.matches ? null : drawFlight(svg, item);
-  const lane = { item, waiting, label, svg, frame: 0 };
+  const lane = { item, waiting, label, svg, frame: 0, elapsedMs: item.elapsedMs };
   playingEmotes.set(to, lane);
-  const start = performance.now();
+  // Start the clock on the first visible animation frame, not during
+  // a suspended tab's wall-clock delay. Keep progress across tab switches.
+  let firstFrame = null;
   function step(now) {
-    const t = clamp((now - start) / durationMs);
+    if (document.hidden || playingEmotes.get(to) !== lane) return;
+    if (firstFrame === null) firstFrame = now;
+    lane.elapsedMs = item.elapsedMs + Math.max(0, now - firstFrame);
+    const t = clamp(lane.elapsedMs / durationMs);
     if (t < 1) {
       draw?.(t);
       lane.frame = requestAnimationFrame(step);
@@ -1379,16 +1384,37 @@ function playEmote(item, waiting = []) {
       if (validEmote(next)) { playEmote(next, lane.waiting); break; }
     }
   }
-  step(start);
+  draw?.(clamp(item.elapsedMs / durationMs));
+  lane.frame = requestAnimationFrame(step);
 }
-socket.on('tableEmote', item => {
-  if (document.hidden || !validEmote(item)) return;
+// The live server still broadcasts once per emote. A background tab may
+// stop painting frames. Keep a brief, local backlog without sending it back.
+const BACKGROUND_GRACE_MS = 10_000;
+let deferredEmotes = [];
+
+function stillRecent(item) {
+  return Date.now() - item.receivedAt < BACKGROUND_GRACE_MS && validEmote(item);
+}
+
+function enqueueEmote(item) {
+  if (!validEmote(item)) return;
+  if (document.hidden) {
+    deferredEmotes = deferredEmotes.filter(stillRecent);
+    deferredEmotes.push(item);
+    return;
+  }
   const lane = playingEmotes.get(item.to);
   if (lane) lane.waiting.push(item);
   else playEmote(item);
+}
+
+socket.on('tableEmote', item => {
+  enqueueEmote({ ...item, receivedAt: Date.now(), elapsedMs: 0 });
 });
+
 function resetEmotes(resetCooldown = true) {
   closePicker();
+  deferredEmotes = [];
   for (const to of playingEmotes.keys()) stopEmote(to);
   fxLabels.replaceChildren();
   if (resetCooldown) {
@@ -1397,13 +1423,35 @@ function resetEmotes(resetCooldown = true) {
     readyAt = 0;
   }
 }
+
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) resetEmotes(false);
+  if (document.hidden) {
+    closePicker();
+    const interrupted = [];
+    for (const [to, lane] of playingEmotes) {
+      // Resume interrupted motion at its last frame. The impact happens once.
+      interrupted.push({ ...lane.item, elapsedMs: lane.elapsedMs }, ...lane.waiting);
+      stopEmote(to);
+    }
+    deferredEmotes = [...interrupted, ...deferredEmotes].filter(stillRecent);
+    return;
+  }
+  const missed = deferredEmotes;
+  deferredEmotes = [];
+  for (const item of missed) {
+    if (stillRecent(item)) enqueueEmote(item);
+  }
 });
+
 function refreshEmotes() {
+  deferredEmotes = deferredEmotes.filter(stillRecent);
   for (const [to, lane] of playingEmotes) {
-    if (!validEmote(lane.item)) stopEmote(to);
-    else lane.waiting = lane.waiting.filter(validEmote);
+    lane.waiting = lane.waiting.filter(validEmote);
+    if (!validEmote(lane.item)) {
+      stopEmote(to);
+      // A departing sender must not cancel another player's queued emote.
+      for (const item of lane.waiting) enqueueEmote(item);
+    }
   }
   positionPicker();
 }
