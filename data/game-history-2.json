@@ -19563,7 +19563,9 @@
         "P6": "C3,D3,H5,H5,C5,H6,D6,C7,H8,C8,C8,D8,S9,C9,H10,D10,JS,HJ,CQ,CQ,DQ,HK,CK,HA,CA,C2,SJ"
       },
       "rounds": [],
-      "finishOrder": []
+      "finishOrder": [],
+      "ended": "2026-12-26T11:44:27.814Z",
+      "endReason": "host-redeal"
     }
   ]
 }
