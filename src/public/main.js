@@ -1460,12 +1460,13 @@ function refreshEmotes() {
    HELPERS
    ========================================================= */
 
-/* Each browser plays one copy, independent of deals and emote broadcasts.
-   Keep the original fade-out and wait two full seconds AFTER the ended event. */
+/* Keep the track independent of card play and wait for its actual end. */
 const tableMusic = document.querySelector('#table-music');
 const musicToggle = document.querySelector('#music-toggle');
 const REPLAY_GAP_MS = 2000;
-let musicEnabled = true;
+// Avoid double sound between an embedded editor preview and its pop-out.
+// A user can still start audio with the note button in either view.
+let musicEnabled = window.self === window.top && !!navigator.locks;
 let musicStarted = false;
 let replayTimer = null;
 let playAttempt = 0;
@@ -1477,11 +1478,15 @@ function showMusicState(on) {
   musicToggle.title = (on ? 'Pause music' : 'Play music') + ' · 吃饭真香.mp3';
 }
 
+// Only one game tab should play the song. Keep the lock during the replay gap.
+let releaseMusic;
 function pauseMusic() {
   playAttempt++;
   clearTimeout(replayTimer);
   replayTimer = null;
   tableMusic.pause();
+  releaseMusic?.();
+  releaseMusic = undefined;
   showMusicState(false);
 }
 
@@ -1490,16 +1495,31 @@ async function playMusic() {
   const attempt = ++playAttempt;
   showMusicState(true);
   try {
+    if (!releaseMusic && navigator.locks) {
+      await navigator.locks.request('daguai-table-music', { ifAvailable: true }, lock => {
+        if (attempt !== playAttempt) return;
+        if (!lock) {
+          showMusicState(false);
+          showToast('Music is playing in another tab. Pause it there first.');
+          return;
+        }
+        const held = new Promise(resolve => { releaseMusic = resolve; });
+        playMusic();
+        return held;
+      });
+      return;
+    }
     await tableMusic.play();
   } catch (error) {
     if (attempt !== playAttempt) return;
-    showMusicState(false);
-    // On browsers that require another gesture, the note button retries playback.
+    pauseMusic();
     if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
       showToast('Music unavailable. Check 吃饭真香.mp3.');
     }
   }
 }
+
+tableMusic.addEventListener('error', pauseMusic);
 
 function enterMusic() {
   if (musicStarted) return;
