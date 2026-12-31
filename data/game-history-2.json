@@ -19815,6 +19815,16 @@
             ]
           ],
           "winner": "P6"
+        },
+        {
+          "r": 4,
+          "actions": [
+            [
+              "P6",
+              "play",
+              "S5,H5,H5"
+            ]
+          ]
         }
       ],
       "finishOrder": []
