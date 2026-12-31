@@ -273,13 +273,13 @@ document.querySelector(
           </p>
         </div>
         <button class="music-button" id="music-toggle" type="button"
-          title="Play music · daguai_christmas.mp3" aria-label="Background music" aria-pressed="false">
+          title="Play music · 吃饭真香.mp3" aria-label="Background music" aria-pressed="false">
           <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M9 5.5 20 3v12.6a3.8 3.1 -20 1 1-2-2.7V8.1L11 9.7V18a3.8 3.1 -20 1 1-2-2.7Z"/>
             <path class="music-slash" d="M3 3 21 21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
           </svg>
         </button>
-        <audio id="table-music" preload="none" src="/daguai_christmas.mp3"></audio>
+        <audio id="table-music" preload="none" src="/吃饭真香.mp3"></audio>
       </div>
 
       <div class="game-info">
@@ -1474,7 +1474,7 @@ tableMusic.loop = false;
 
 function showMusicState(on) {
   musicToggle.setAttribute('aria-pressed', String(on));
-  musicToggle.title = (on ? 'Pause music' : 'Play music') + ' · daguai_christmas.mp3';
+  musicToggle.title = (on ? 'Pause music' : 'Play music') + ' · 吃饭真香.mp3';
 }
 
 function pauseMusic() {
@@ -1496,7 +1496,7 @@ async function playMusic() {
     showMusicState(false);
     // On browsers that require another gesture, the note button retries playback.
     if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
-      showToast('Music unavailable. Check daguai_christmas.mp3.');
+      showToast('Music unavailable. Check 吃饭真香.mp3.');
     }
   }
 }
