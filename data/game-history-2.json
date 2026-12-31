@@ -20461,12 +20461,27 @@
             ]
           ],
           "winner": "P6"
+        },
+        {
+          "r": 16,
+          "actions": [
+            [
+              "P6",
+              "play",
+              "HQ,CQ,DQ,HA,BJ"
+            ],
+            [
+              "P6",
+              "out"
+            ]
+          ]
         }
       ],
       "finishOrder": [
         "P2",
         "P3",
-        "P4"
+        "P4",
+        "P6"
       ]
     }
   ]
