@@ -1553,7 +1553,7 @@ select.text-input option {
 }
 
 /* =========================================================
-   CHRISTMAS â€¢ the seat number stays visible under the brim
+   Seat controls and table effects
    ========================================================= */
 .winter-art {
   position: absolute;
@@ -1561,21 +1561,6 @@ select.text-input option {
 }
 
 .player-avatar { position: relative; }
-.santa-hat {
-  position: absolute;
-  width: 39px;
-  height: 30px;
-  top: -21px;
-  left: -6px;
-  transform: rotate(-13deg);
-  transform-origin: 45% 81%;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 1.5px #2b11194d);
-}
-.top-right .santa-hat, .bottom-left .santa-hat, .self-profile .santa-hat {
-  left: -3px;
-  transform: scaleX(-1) rotate(-11deg);
-}
 .player-seat.top { top: 18px; }
 .player-seat.top .hidden-hand { top: 55px; }
 .player-seat {
@@ -1597,9 +1582,6 @@ select.text-input option {
   background-color: #102e20;
   border-color: #f5d187;
   box-shadow: 0 0 0 2px #ffd07922, 0 6px 19px #0004;
-}
-.player-seat:enabled:is(:hover,:focus-visible,[aria-expanded="true"]) .santa-hat {
-  translate: 0 -2px;
 }
 
 /* Both the effect and its short attribution live INSIDE .table-surface.
@@ -1726,7 +1708,7 @@ select.text-input option {
   background: #ffdc8a21;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .emote-choices svg, .santa-hat { transition: translate .13s ease; }
+  .emote-choices svg { transition: translate .13s ease; }
   .emote-choices button:enabled:hover svg { translate: 0 -2px; }
 }
 /* Long hands scroll in .hand-scroll without widening the felt. */
@@ -1802,3 +1784,138 @@ select.text-input option {
   .brand p { font-size: 9px; }
   .music-button { width: 32px; height: 32px; }
 }
+
+/* Caishen theme for Daguai Luzi v2.1. All artwork lives in this stylesheet.
+   Keep the original avatar boxes, buttons and animation anchors in place. */
+:root {
+  --fortune-caishen: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20144%20138%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22cap%22%20x1=%22.2%22%20y1=%220%22%20x2=%22.45%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23ff7550%22/%3E%3Cstop%20offset=%22.45%22%20stop-color=%22%23f13526%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23b10c26%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22gold%22%20x1=%22.15%22%20x2=%22.45%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23fffaa4%22/%3E%3Cstop%20offset=%22.47%22%20stop-color=%22%23ffd144%22/%3E%3Cstop%20offset=%22.88%22%20stop-color=%22%23ef8916%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ffc146%22/%3E%3C/linearGradient%3E%3CradialGradient%20id=%22skin%22%20cx=%22.5%22%20cy=%22.36%22%20r=%22.65%22%3E%3Cstop%20stop-color=%22%23fff2ce%22/%3E%3Cstop%20offset=%22.7%22%20stop-color=%22%23ffd197%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23fa9665%22/%3E%3C/radialGradient%3E%3Cg%20id=%22wing%22%20stroke=%22%236f2219%22%20stroke-width=%222.7%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M34%2043Q21%2033%2013%2032Q1%2030%203%2044L5%2052Q8%2061%2021%2056L34%2053Z%22%20fill=%22url(%23gold)%22/%3E%3Cpath%20d=%22M27%2045L14%2039Q8%2038%209%2044L11%2050Q12%2053%2018%2051L28%2049Z%22%20fill=%22%23dd3820%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2216%22%20cy=%2245%22%20r=%224%22%20fill=%22%23ffd569%22%20stroke=%22none%22/%3E%3Ccircle%20cx=%2230%22%20cy=%2249%22%20r=%228%22%20fill=%22url(%23gold)%22/%3E%3C/g%3E%3Cg%20id=%22cheek%22%3E%3Cellipse%20cx=%2224%22%20cy=%2274%22%20rx=%229%22%20ry=%2211%22%20fill=%22%23ffad79%22%20stroke=%22%235c2022%22%20stroke-width=%223%22/%3E%3Cellipse%20cx=%2238%22%20cy=%2283%22%20rx=%229.6%22%20ry=%225%22%20fill=%22%23fa775b%22%20opacity=%22.86%22/%3E%3Cpath%20d=%22M40%2065Q44%2060%2055%2061%22%20fill=%22none%22%20stroke=%22%23582223%22%20stroke-width=%224%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M42%2077Q49%2067%2055%2077%22%20fill=%22none%22%20stroke=%22%23371822%22%20stroke-width=%225.5%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M74%2085Q67%2078%2059%2082T45%2082C50%2095%2063%2092%2071%2089Z%22%20fill=%22%233f1721%22/%3E%3C/g%3E%3Cg%20id=%22sleeve%22%20stroke=%22%23741b1a%22%20stroke-width=%223%22%3E%3Cpath%20d=%22M49%2096Q29%2092%2019%20112C11%20132%2043%20136%2059%20125Z%22%20fill=%22url(%23cap)%22/%3E%3Cpath%20d=%22M24%20106Q41%20107%2041%20126L31%20125Q30%20116%2019%20114Z%22%20stroke=%22none%22%20fill=%22%23ffd359%22/%3E%3Cellipse%20cx=%2242%22%20cy=%22111%22%20rx=%2212%22%20ry=%2212%22%20fill=%22url(%23skin)%22/%3E%3C/g%3E%3C/defs%3E%3Cuse%20href=%22%23wing%22/%3E%3Cuse%20href=%22%23wing%22%20transform=%22translate(144%200)%20scale(-1%201)%22/%3E%3Cpath%20d=%22M28%2044Q13%2076%2032%2093L47%20104Q71%20127%2095%20104L112%2094Q131%2073%20116%2042Z%22%20fill=%22%23371720%22/%3E%3Cellipse%20cx=%2272%22%20cy=%2272%22%20rx=%2247%22%20ry=%2232%22%20fill=%22url(%23skin)%22%20stroke=%22%235b2020%22%20stroke-width=%222.7%22/%3E%3Cuse%20href=%22%23cheek%22/%3E%3Cuse%20href=%22%23cheek%22%20transform=%22translate(144%200)%20scale(-1%201)%22/%3E%3Ccircle%20cx=%2272%22%20cy=%2280.5%22%20r=%224.5%22%20fill=%22%23f99663%22/%3E%3Cpath%20d=%22M63%2090Q72%2093%2081%2090Q72%20103%2063%2090%22%20fill=%22%23981930%22/%3E%3Cpath%20d=%22M32%2047Q23%2018%2050%2013Q71%20-7%2094%2013Q119%2016%20113%2048Z%22%20fill=%22url(%23cap)%22%20stroke=%22%23691e1d%22%20stroke-width=%223.2%22/%3E%3Cpath%20d=%22M45%2027Q50%2018%2059%2018%22%20fill=%22none%22%20stroke=%22%23ff9c64%22%20stroke-width=%224%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M54%2010Q47%2018%2051%2036M90%2010Q97%2018%2093%2036%22%20stroke=%22%23ffc746%22%20stroke-width=%224%22%20fill=%22none%22/%3E%3Cpath%20d=%22M27%2041Q72%2022%20117%2041L115%2058Q72%2046%2029%2058Z%22%20fill=%22url(%23gold)%22%20stroke=%22%237e2019%22%20stroke-width=%223%22/%3E%3Cpath%20d=%22M32%2045Q72%2031%20112%2045L111%2052Q72%2041%2033%2052Z%22%20fill=%22%23d01625%22/%3E%3Ccircle%20cx=%2272%22%20cy=%2239%22%20r=%2216%22%20fill=%22url(%23gold)%22%20stroke=%22%23973319%22%20stroke-width=%222%22/%3E%3Ccircle%20cx=%2272%22%20cy=%2239%22%20r=%2210%22%20fill=%22%23087a5c%22%20stroke=%22%237e3e10%22%20stroke-width=%221.5%22/%3E%3Ccircle%20cx=%2269%22%20cy=%2235.4%22%20r=%223.5%22%20fill=%22%23aafad0%22/%3E%3Cuse%20href=%22%23sleeve%22/%3E%3Cuse%20href=%22%23sleeve%22%20transform=%22translate(144%200)%20scale(-1%201)%22/%3E%3Cpath%20d=%22M40%20104Q72%20115%20104%20104Q110%20104%20106%20112L95%20130Q72%20139%2049%20130L38%20112Q34%20104%2040%20104Z%22%20fill=%22url(%23gold)%22%20stroke=%22%23843312%22%20stroke-width=%223%22/%3E%3Cellipse%20cx=%2272%22%20cy=%22110%22%20rx=%2225%22%20ry=%226%22%20fill=%22%23b34f13%22/%3E%3Cellipse%20cx=%2272%22%20cy=%22109%22%20rx=%2217%22%20ry=%2210.3%22%20fill=%22url(%23gold)%22%20stroke=%22%23b65b17%22%20stroke-width=%222%22/%3E%3Cpath%20d=%22M61%20108Q64%20103%2072%20104M42%20109Q72%20124%20102%20109%22%20stroke=%22%23fffaa1%22%20stroke-width=%224%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M18%2083Q19%2092%2026%2093Q19%2094%2018%20103Q17%2094%2010%2093Q17%2092%2018%2083M127%209Q128%2019%20136%2020Q128%2021%20127%2031Q126%2021%20118%2020Q126%2019%20127%209%22%20fill=%22%23ffdf7b%22/%3E%3C/svg%3E");
+  --fortune-envelope: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2048%2062%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22r%22%20x1=%22.1%22%20x2=%22.83%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23ff7344%22/%3E%3Cstop%20offset=%22.48%22%20stop-color=%22%23ed2a22%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23be0923%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22g%22%20x2=%22.33%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23fff9c1%22/%3E%3Cstop%20offset=%22.37%22%20stop-color=%22%23ffe07a%22/%3E%3Cstop%20offset=%22.8%22%20stop-color=%22%23ffb51f%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ffc555%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x=%222%22%20y=%222%22%20width=%2244%22%20height=%2258%22%20rx=%226%22%20fill=%22url(%23r)%22%20stroke=%22%23821326%22%20stroke-width=%223%22/%3E%3Cpath%20d=%22M4%2054V8Q4%204%209%204H39Q44%204%2044%209V53Q44%2058%2039%2058H9Q4%2058%204%2054Z%22%20fill=%22none%22%20stroke=%22%23ffb743%22%20stroke-width=%221.9%22/%3E%3Cpath%20d=%22M5%2014L24%2028%2043%2014%2044%2020Q24%2043%204%2020Z%22%20fill=%22%23981026%22/%3E%3Cpath%20d=%22M4%2015V9Q4%204%2010%204H38Q44%204%2044%209V15L28%2025Q24%2028%2020%2025Z%22%20fill=%22%23ff5034%22/%3E%3Cpath%20d=%22M4%2015L21%2026Q24%2028%2027%2026L44%2015%22%20fill=%22none%22%20stroke=%22url(%23g)%22%20stroke-width=%222.3%22/%3E%3Cpath%20d=%22M9%209H30%22%20stroke=%22%23ff9973%22%20stroke-width=%223%22%20stroke-linecap=%22round%22/%3E%3Ccircle%20cx=%2224%22%20cy=%2228%22%20r=%2211%22%20fill=%22%23a11313%22/%3E%3Ccircle%20cx=%2224%22%20cy=%2226.5%22%20r=%2210.2%22%20fill=%22url(%23g)%22%20stroke=%22%23fff3a4%22%20stroke-width=%221.4%22/%3E%3Crect%20x=%2220.2%22%20y=%2222.7%22%20width=%227.6%22%20height=%227.6%22%20rx=%221.2%22%20fill=%22%23b43c13%22/%3E%3Cpath%20d=%22M8%2049V54H14M34%2054H40V49%22%20stroke=%22%23ffcb61%22%20stroke-width=%222.1%22%20fill=%22none%22/%3E%3Cpath%20d=%22M14%2043Q13%2040%2017%2042Q24%2046%2031%2042Q35%2040%2034%2043L31%2048Q24%2053%2017%2048Z%22%20fill=%22%23ffbf48%22/%3E%3Cellipse%20cx=%2224%22%20cy=%2243%22%20rx=%225%22%20ry=%222.6%22%20fill=%22%23ffde80%22/%3E%3C/svg%3E");
+  --fortune-ingot: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2072%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22gold%22%20x1=%22.3%22%20y1=%22.1%22%20x2=%22.4%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23fffbc9%22/%3E%3Cstop%20offset=%22.44%22%20stop-color=%22%23ffd548%22/%3E%3Cstop%20offset=%22.86%22%20stop-color=%22%23ffa411%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ed7702%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill=%22%23ffea7e%22%20d=%22M5%207Q6%2014%2011%2015%206%2016%205%2023%204%2016%200%2015%204%2014%205%207M60%200Q61%2010%2067%2011%2061%2012%2060%2022%2058%2012%2052%2011%2059%2010%2060%200Z%22/%3E%3Cpath%20d=%22M13%2017Q9%2019%2014%2027L22%2043Q36%2051%2050%2043L58%2024Q61%2016%2055%2017Q35%2023%2013%2017Z%22%20fill=%22url(%23gold)%22%20stroke=%22%23bb5504%22%20stroke-width=%222.1%22/%3E%3Cellipse%20cx=%2235%22%20cy=%2221%22%20rx=%2219%22%20ry=%227%22%20fill=%22%23ae4609%22/%3E%3Cellipse%20cx=%2235%22%20cy=%2220%22%20rx=%2213%22%20ry=%2211%22%20fill=%22url(%23gold)%22%20stroke=%22%23c76d07%22%20stroke-width=%221.8%22/%3E%3Cpath%20d=%22M28%2016Q32%2011%2038%2013%22%20stroke=%22white%22%20stroke-width=%223.5%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Cpath%20d=%22M12%2019Q35%2034%2058%2019Q52%2042%2036%2043Q21%2042%2012%2019Z%22%20fill=%22url(%23gold)%22/%3E%3Cpath%20d=%22M13%2019Q35%2034%2056%2020%22%20stroke=%22%23fff8b3%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3C/svg%3E");
+  --fortune-card: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2030%2046%22%3E%3Crect%20width=%2230%22%20height=%2246%22%20rx=%224%22%20fill=%22%238f2023%22/%3E%3Crect%20x=%222%22%20y=%222%22%20width=%2226%22%20height=%2242%22%20rx=%223%22%20stroke=%22%23ed9c53%22%20stroke-width=%221.3%22%20fill=%22%23a82c24%22/%3E%3Cpath%20fill=%22%23f5b56e%22%20d=%22M15%204L18%208%2015%2012%2012%208ZM15%2034L18%2038%2015%2042%2012%2038Z%22/%3E%3Cpath%20fill=%22%23ffcd73%22%20fill-rule=%22evenodd%22%20d=%22M15%2014a9%209%200%201%200%200%2018a9%209%200%201%200%200%20-18M12%2020H18V26H12Z%22/%3E%3C/svg%3E");
+  --fortune-corner: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20120%2066%22%20fill=%22none%22%20stroke=%22%23fed591%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M5%2060V32H19V18H5V26H12M33%205V18H47V5H39V11M5%2011V5H26V25H33V12H19V5M12%2033V42H5M53%205H100%22%20stroke-width=%221.55%22/%3E%3Cpath%20d=%22M23%2032Q23%2022%2034%2029Q41%2013%2060%2019C73%2023%2071%2034%2062%2034Q56%2034%2056%2029Q57%2025%2061%2027M60%2034H44Q39%2034%2040%2029Q41%2026%2045%2027M22%2038H81M48%2044H66M71%2044H75M68%2022H88%22%20stroke-width=%221.45%22/%3E%3Cpath%20d=%22M107%201L111%205%20107%209%20103%205Z%22%20fill=%22%23fed591%22%20stroke=%22none%22/%3E%3C/svg%3E");
+}
+
+.brand .brand-mark, .lobby-modal .modal-header::before {
+  display: block;
+  flex: none;
+  border-radius: 0;
+  box-shadow: none;
+  width: 51px;
+  height: 49px;
+  background: var(--fortune-caishen) center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #27070342);
+}
+.brand .brand-mark { font-size: 0; color: transparent; }
+.brand p { color: #eac283; }
+.lobby-modal .modal-header { justify-content: start; gap: 11px; }
+.lobby-modal .modal-header::before {
+  content: "";
+  width: 59px;
+  height: 57px;
+  pointer-events: none;
+}
+.lobby-modal .modal-header h2 { color: #ffe6b2; }
+.lobby-modal { border-color: #e7b45468; }
+.lobby-modal .primary-button {
+  border: 1px solid #f3be6d88;
+  background: linear-gradient(160deg, #ce3929, #991e20);
+  color: #fff2cf;
+}
+.lobby-modal .primary-button:hover { background: #c12a22; }
+
+.player-avatar > .santa-hat { display: none; }
+
+/* The coin seal sits on the outer edge of the team circle. The gold ingot
+   lives behind the envelope. Neither one adds a message or a click target. */
+.player-avatar {
+  --packet-size: 22px;
+  --packet-left: -12px;
+  --packet-top: -14px;
+  --packet-angle: -22deg;
+}
+.player-avatar::after, .player-avatar::before {
+  position: absolute;
+  display: block;
+  content: "";
+  pointer-events: none;
+  width: var(--packet-size);
+  left: var(--packet-left);
+  top: var(--packet-top);
+  transform-origin: 50% 54%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.player-avatar::after {
+  height: calc(var(--packet-size) * 1.292);
+  transform: rotate(var(--packet-angle));
+  background-image: var(--fortune-envelope);
+  filter: drop-shadow(0 1.5px 1.5px #32070675);
+}
+.player-avatar::before {
+  width: calc(var(--packet-size) * 1.42);
+  height: calc(var(--packet-size) * .947);
+  left: calc(var(--packet-left) - var(--packet-size) * .21);
+  opacity: 0;
+  transform: translateY(4px) rotate(var(--packet-angle)) scale(.52);
+  background-image: var(--fortune-ingot);
+}
+.player-seat:enabled:is(:hover,:focus-visible,[aria-expanded="true"]) .player-avatar::after {
+  transform: rotate(-9deg) translateY(1px);
+}
+.player-seat:enabled:is(:hover,:focus-visible,[aria-expanded="true"]) .player-avatar::before {
+  transform: translate(-1px, -13px) rotate(-8deg);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .player-avatar::after { transition: transform .18s ease; }
+  .player-avatar::before { transition: transform .24s cubic-bezier(.2,.9,.32,1.32), opacity .15s; }
+}
+.player-seat .hidden-hand span {
+  background: #9c261e var(--fortune-card) center / cover no-repeat;
+  border-color: #f7c376;
+}
+.table-panel {
+  background: linear-gradient(132deg,#993f23,#632816 27%,#4e2216 73%,#883224);
+  box-shadow: 0 18px 48px #0005, inset 0 0 0 1px #f1bc6670, inset 0 1px 3px #ffc97c42;
+}
+.table-surface { border-color: #edbb7466; }
+.table-surface::before { border-color: #ffe3a323; }
+.table-surface::after, #player-seats::before, #player-seats::after, .table-panel::after {
+  position: absolute;
+  width: 106px;
+  height: 58px;
+  content: "";
+  pointer-events: none;
+  opacity: .54;
+  background: var(--fortune-corner) top left / contain no-repeat;
+}
+.table-surface::after { left: 11px; top: 11px; }
+#player-seats::before { right: 11px; top: 11px; transform: scaleX(-1); }
+#player-seats::after { left: 11px; bottom: 11px; transform: scaleY(-1); }
+.table-panel::after { right: 20px; bottom: 20px; transform: rotate(180deg); }
+
+@media (max-width: 760px) {
+  .brand .brand-mark { width: 43px; height: 41px; }
+  .table-surface::after, #player-seats::before, #player-seats::after, .table-panel::after {
+    width: 70px;
+    height: 39px;
+  }
+  #player-seats::after, .table-panel::after { display: none; }
+  .player-avatar {
+    --packet-size: 20px;
+    --packet-left: -10px;
+    --packet-top: -12px;
+  }
+}
+@media (max-width: 500px) {
+  .brand .brand-mark { width: 39px; height: 38px; }
+  .table-surface::after, #player-seats::before { width: 57px; height: 32px; }
+  .lobby-modal .modal-header::before { width: 46px; height: 45px; }
+  .player-seat.top-left .player-avatar, .player-seat.bottom-left .player-avatar {
+    --packet-left: -8px;
+  }
+}
+
+/* Leave room for the gold ingot when a lower seat opens its picker. */
+#emote-picker.above { transform: translateY(-14px); }
