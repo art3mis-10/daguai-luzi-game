@@ -20047,11 +20047,22 @@
             [
               "P1",
               "pass"
+            ],
+            [
+              "P2",
+              "play",
+              "BJ"
+            ],
+            [
+              "P2",
+              "out"
             ]
           ]
         }
       ],
-      "finishOrder": []
+      "finishOrder": [
+        "P2"
+      ]
     }
   ]
 }
