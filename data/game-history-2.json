@@ -20174,6 +20174,16 @@
             ]
           ],
           "winner": "P4"
+        },
+        {
+          "r": 9,
+          "actions": [
+            [
+              "P4",
+              "play",
+              "H9,D9"
+            ]
+          ]
         }
       ],
       "finishOrder": [
